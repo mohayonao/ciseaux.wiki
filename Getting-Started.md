@@ -38,6 +38,6 @@ see: [Editor's-CheatSheet](https://github.com/mohayonao/ciseaux/wiki/Editor's-Ch
 ## Render the tape to an AudioBuffer
 ```js
 tape.render(audioContext).then(function(audioBuffer) {
-  playWithYourApplication(audioBuffer);
+  play(audioBuffer);
 });
 ```
