@@ -6,18 +6,24 @@
 
 ## Create a Tape Instance
 
+```js
+var audioContext = new AudioContext();
+
+Ciseaux.context = audioContext;
+```
+
 ##### from url
 ```js
-Ciseaux.from("/path/to/audiofile.wav", audioContext).then(function(tape) {
-//                                      ^
-//                                      |
-//     this AudioContext is need in decodeAudioData
+Ciseaux.from("/path/to/audiofile.wav").then(function(tape) {
 });
 ```
 
 ##### from ArrayBuffer
 ```js
-Ciseaux.from(arraybuffer, audioContext).then(function(tape) {
+fetch("/path/to/audiofile.wav").then(function(res) {
+  return res.arrayBuffer();
+}).then(Ciseaux.from).then(function(tape) {
+  // edit tape
 });
 ```
 
@@ -26,10 +32,6 @@ Ciseaux.from(arraybuffer, audioContext).then(function(tape) {
 Ciseaux.from(audioBuffer).then(function(tape) {
 });
 ```
-```js
-// Synchronous API
-tape = new Ciseaux.Tape(audioBuffer);
-```
 
 ## Edit a Tape
 
@@ -37,7 +39,7 @@ see: [Editor's-CheatSheet](https://github.com/mohayonao/ciseaux/wiki/Editor's-Ch
 
 ## Render the tape to an AudioBuffer
 ```js
-tape.render(audioContext).then(function(audioBuffer) {
+tape.render().then(function(audioBuffer) {
   play(audioBuffer);
 });
 ```
